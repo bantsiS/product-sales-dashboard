@@ -521,11 +521,13 @@ elif page == "Software Solution Performance":
 
 elif page == "Marketing and Sales Analysis":
     st.markdown("""
-    <div class="custom-card">
-        <div class="section-label">Marketing Intelligence</div>
-        <div class="section-title">Marketing Campaign and Sales Analysis</div>
-        <div class="section-text">
-            Compare campaign effectiveness, conversion activity and estimated revenue generation.
+    <div class="hero-banner">
+        <div class="hero-title">
+            Product Sales Intelligence Command Centre
+        </div>
+
+        <div class="hero-subtitle">
+            IIS Web Server Analytics • Predictive Sales Intelligence • Marketing Performance • AI Virtual Assistant Engagement
         </div>
     </div>
     """, unsafe_allow_html=True)
@@ -704,7 +706,7 @@ elif page == "Help and User Guide":
         </div>
     </div>
     """, unsafe_allow_html=True)
-    
+
     st.info("This page explains how to use the dashboard, interpret the analytics and recover from common issues.")
 
     st.markdown("""

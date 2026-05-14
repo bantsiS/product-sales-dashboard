@@ -21,38 +21,108 @@ st.set_page_config(
 # ---------------------------------------------------
 st.markdown("""
 <style>
+
+/* Main App Background */
+.stApp {
+    background: linear-gradient(180deg, #F8FAFC 0%, #EEF4FF 100%);
+}
+
+/* Sidebar */
+section[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #0F172A 0%, #1E293B 100%);
+}
+
+section[data-testid="stSidebar"] * {
+    color: #F8FAFC !important;
+}
+
+/* Main Banner */
+.hero-banner {
+    background: linear-gradient(135deg, #0F172A 0%, #1D4ED8 55%, #2563EB 100%);
+    padding: 30px 34px;
+    border-radius: 24px;
+    color: white;
+    margin-bottom: 28px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.24);
+}
+
+.hero-title {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.hero-subtitle {
+    font-size: 16px;
+    color: #DBEAFE;
+}
+
+/* KPI Cards */
 div[data-testid="metric-container"] {
     background-color: #FFFFFF;
-    padding: 18px;
-    border-radius: 14px;
-    border: 1px solid #E5E7EB;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    padding: 20px;
+    border-radius: 18px;
+    border: 1px solid #DDE7F3;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
 }
 
+/* KPI Labels */
 div[data-testid="metric-container"] label {
     font-size: 15px;
-    color: #374151;
-    font-weight: 600;
+    color: #334155;
+    font-weight: 700;
 }
 
+/* KPI Values */
 div[data-testid="metric-container"] div {
-    color: #111827;
+    color: #0F172A;
 }
 
-section[data-testid="stSidebar"] {
-    background-color: #F8FAFC;
+/* Custom Section Cards */
+.custom-card {
+    background-color: #FFFFFF;
+    padding: 18px 22px;
+    border-radius: 18px;
+    border-left: 6px solid #2563EB;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
+    margin-bottom: 18px;
 }
 
+/* Section Labels */
+.section-label {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #2563EB;
+    font-weight: 800;
+}
+
+/* Section Titles */
+.section-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0F172A;
+    margin-top: 4px;
+}
+
+/* Section Text */
+.section-text {
+    color: #475569;
+    font-size: 15px;
+}
+
+/* Headers */
 h1, h2, h3 {
-    color: #111827;
+    color: #0F172A;
 }
 
+/* Container spacing */
 .block-container {
-    padding-top: 2rem;
+    padding-top: 1.5rem;
 }
+
 </style>
 """, unsafe_allow_html=True)
-
 # ---------------------------------------------------
 # LOAD DATA
 # ---------------------------------------------------
@@ -68,7 +138,7 @@ df = load_data()
 # ---------------------------------------------------
 # SIDEBAR
 # ---------------------------------------------------
-st.sidebar.title("📊 Analysis Controls")
+st.sidebar.title("Sales Intelligence Control")
 
 page = st.sidebar.radio(
     "Navigate",
@@ -144,12 +214,17 @@ if filtered_df.empty:
 # ---------------------------------------------------
 # HEADER
 # ---------------------------------------------------
-st.title("📊 Product Sales Data Analysis Dashboard")
-st.caption(
-    "IIS Web Server Log Analysis for Software Solution Effectiveness, "
-    "Demo Requests, Promotional Events, AI Virtual Assistant Engagement and Sales Strategy Evaluation"
-)
+st.markdown("""
+<div class="hero-banner">
+    <div class="hero-title">
+         Product Sales Intelligence Command Centre
+    </div>
 
+    <div class="hero-subtitle">
+        IIS Web Server Analytics • Predictive Sales Intelligence • Marketing Performance • AI Virtual Assistant Engagement
+    </div>
+</div>
+""", unsafe_allow_html=True)
 # ---------------------------------------------------
 # CURRENT ANALYSIS SCOPE
 # ---------------------------------------------------
@@ -362,8 +437,15 @@ top_campaign = filtered_df.groupby("Campaign_Source")["Lead_Converted"].sum().id
 # PAGES
 # ---------------------------------------------------
 if page == "Executive Summary":
-    st.subheader("Executive Business Intelligence Summary")
-    st.info("Use this page to review overall sales performance, conversion activity, business recommendations and key dashboard insights.")
+    st.markdown("""
+    <div class="custom-card">
+        <div class="section-label">Strategic Overview</div>
+        <div class="section-title">Executive Business Intelligence Summary</div>
+        <div class="section-text">
+            Review overall sales performance, conversion activity, business recommendations and strategic insights.
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
 
     insight1, insight2, insight3 = st.columns(3)
     insight1.success(f"🌍 Highest website traffic: {top_country}")
@@ -394,8 +476,15 @@ if page == "Executive Summary":
     render_charts(charts)
 
 elif page == "Web Log Traffic Analysis":
-    st.subheader("IIS Web Server Traffic Analysis")
-    st.info("Use this page to analyse website traffic patterns, countries, request activity and time-based behaviour.")
+    st.markdown("""
+    <div class="custom-card">
+        <div class="section-label">Traffic Intelligence</div>
+        <div class="section-title">IIS Web Server Traffic Analysis</div>
+        <div class="section-text">
+            Analyse website traffic behaviour, geographic engagement, request activity and traffic trends.
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
 
     charts = [
         chart_country(),
@@ -431,8 +520,15 @@ elif page == "Software Solution Performance":
     render_charts(charts)
 
 elif page == "Marketing and Sales Analysis":
-    st.subheader("Marketing Campaign and Sales Analysis")
-    st.info("Use this page to compare marketing campaign performance, sales conversions and estimated revenue impact.")
+    st.markdown("""
+    <div class="custom-card">
+        <div class="section-label">Marketing Intelligence</div>
+        <div class="section-title">Marketing Campaign and Sales Analysis</div>
+        <div class="section-text">
+            Compare campaign effectiveness, conversion activity and estimated revenue generation.
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
 
     campaign_summary = filtered_df.groupby("Campaign_Source").agg(
         Requests=("Campaign_Source", "count"),
@@ -458,8 +554,15 @@ elif page == "Marketing and Sales Analysis":
     render_charts(charts)
 
 elif page == "Predictive Analytics":
-    st.subheader("Predictive Lead Conversion Analytics")
-    st.info("Use this page to review machine learning outputs, lead conversion prediction and unusual traffic patterns.")
+    st.markdown("""
+    <div class="custom-card">
+        <div class="section-label">Marketing Intelligence</div>
+        <div class="section-title">Marketing Campaign and Sales Analysis</div>
+        <div class="section-text">
+            Compare campaign effectiveness, conversion activity and estimated revenue generation.
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
 
     model_df = filtered_df.copy()
 
@@ -546,8 +649,15 @@ elif page == "Predictive Analytics":
     st.plotly_chart(anomaly_chart, width="stretch")
 
 elif page == "Server Response Analysis":
-    st.subheader("Internet Information Server Response Analysis")
-    st.info("Use this page to analyse server response behaviour, HTTP status codes and technical performance.")
+    st.markdown("""
+    <div class="custom-card">
+        <div class="section-label">Predictive Intelligence</div>
+        <div class="section-title">Predictive Lead Conversion Analytics</div>
+        <div class="section-text">
+            Review machine learning predictions, lead conversion behaviour and anomaly detection insights.
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
 
     perf1, perf2, perf3 = st.columns(3)
 
@@ -563,8 +673,15 @@ elif page == "Server Response Analysis":
     render_charts(charts)
 
 elif page == "Dataset Explorer":
-    st.subheader("Dataset Explorer")
-    st.info("Use this page to inspect the filtered dataset and download the selected records.")
+    st.markdown("""
+    <div class="custom-card">
+        <div class="section-label">Data Exploration</div>
+        <div class="section-title">Dataset Explorer</div>
+        <div class="section-text">
+            Inspect the filtered dataset, validate records and export analytical data.
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
 
     st.dataframe(filtered_df, width="stretch")
 
@@ -578,8 +695,16 @@ elif page == "Dataset Explorer":
     )
 
 elif page == "Help and User Guide":
-    st.subheader("Help and User Guide")
-
+    st.markdown("""
+    <div class="custom-card">
+        <div class="section-label">Support Centre</div>
+        <div class="section-title">Help and User Guide</div>
+        <div class="section-text">
+            Learn how to navigate the dashboard, interpret analytics and recover from common issues.
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+    
     st.info("This page explains how to use the dashboard, interpret the analytics and recover from common issues.")
 
     st.markdown("""

@@ -79,13 +79,16 @@ page = st.sidebar.radio(
         "Marketing and Sales Analysis",
         "Predictive Analytics",
         "Server Response Analysis",
-        "Dataset Explorer"
-    ]
+        "Dataset Explorer",
+        "Help and User Guide"
+    ],
+    help="Use this menu to move between the dashboard sections."
 )
 
 layout_mode = st.sidebar.radio(
     "Chart Layout",
-    ["Grid View", "List View", "Focus View"]
+    ["Grid View", "List View", "Focus View"],
+    help="Choose how charts should be displayed. Focus View is useful when presenting one chart at a time."
 )
 
 with st.sidebar.expander("🔎 Filter Analysis", expanded=True):
@@ -93,28 +96,32 @@ with st.sidebar.expander("🔎 Filter Analysis", expanded=True):
         "Country",
         options=sorted(df["Country"].unique()),
         default=[],
-        placeholder="Select countries"
+        placeholder="Select countries",
+        help="Select one or more countries to analyse website traffic, conversions and engagement."
     )
 
     selected_campaign = st.multiselect(
         "Campaign Source",
         options=sorted(df["Campaign_Source"].unique()),
         default=[],
-        placeholder="Select campaigns"
+        placeholder="Select campaigns",
+        help="Select one or more marketing channels to compare campaign performance."
     )
 
     selected_product = st.multiselect(
         "Software Solution",
         options=sorted(df["Product_Viewed"].unique()),
         default=[],
-        placeholder="Select software solutions"
+        placeholder="Select software solutions",
+        help="Select software products to analyse product interest and sales conversion."
     )
 
     selected_request = st.multiselect(
         "Request Type",
         options=sorted(df["Request_Type"].unique()),
         default=[],
-        placeholder="Select request types"
+        placeholder="Select request types",
+        help="Select request categories such as demo requests, pricing visits or AI assistant requests."
     )
 
 selected_country = df["Country"].unique() if len(selected_country) == 0 else selected_country
@@ -130,7 +137,8 @@ filtered_df = df[
 ]
 
 if filtered_df.empty:
-    st.warning("No records match the selected filters. Please adjust the filter options.")
+    st.error("No records match the selected filters.")
+    st.info("Recovery suggestion: remove one or more filters, select broader categories, or refresh the dashboard to return to the full dataset.")
     st.stop()
 
 # ---------------------------------------------------
@@ -335,7 +343,8 @@ def render_charts(charts):
     else:
         selected_chart = st.selectbox(
             "Choose one chart to focus on",
-            [chart.layout.title.text for chart in charts]
+            [chart.layout.title.text for chart in charts],
+            help="Select one chart to view in detail."
         )
 
         for chart in charts:
@@ -354,6 +363,7 @@ top_campaign = filtered_df.groupby("Campaign_Source")["Lead_Converted"].sum().id
 # ---------------------------------------------------
 if page == "Executive Summary":
     st.subheader("Executive Business Intelligence Summary")
+    st.info("Use this page to review overall sales performance, conversion activity, business recommendations and key dashboard insights.")
 
     insight1, insight2, insight3 = st.columns(3)
     insight1.success(f"🌍 Highest website traffic: {top_country}")
@@ -385,6 +395,7 @@ if page == "Executive Summary":
 
 elif page == "Web Log Traffic Analysis":
     st.subheader("IIS Web Server Traffic Analysis")
+    st.info("Use this page to analyse website traffic patterns, countries, request activity and time-based behaviour.")
 
     charts = [
         chart_country(),
@@ -397,6 +408,7 @@ elif page == "Web Log Traffic Analysis":
 
 elif page == "Software Solution Performance":
     st.subheader("Software Solution Performance Analysis")
+    st.info("Use this page to evaluate software solution interest, product performance and customer engagement.")
 
     product_summary = filtered_df.groupby("Product_Viewed").agg(
         Requests=("Product_Viewed", "count"),
@@ -420,6 +432,7 @@ elif page == "Software Solution Performance":
 
 elif page == "Marketing and Sales Analysis":
     st.subheader("Marketing Campaign and Sales Analysis")
+    st.info("Use this page to compare marketing campaign performance, sales conversions and estimated revenue impact.")
 
     campaign_summary = filtered_df.groupby("Campaign_Source").agg(
         Requests=("Campaign_Source", "count"),
@@ -446,6 +459,7 @@ elif page == "Marketing and Sales Analysis":
 
 elif page == "Predictive Analytics":
     st.subheader("Predictive Lead Conversion Analytics")
+    st.info("Use this page to review machine learning outputs, lead conversion prediction and unusual traffic patterns.")
 
     model_df = filtered_df.copy()
 
@@ -519,6 +533,7 @@ elif page == "Predictive Analytics":
     anomalies = anomaly_df[anomaly_df["Anomaly"] == -1]
 
     st.warning(f"{len(anomalies)} unusual traffic patterns detected.")
+    st.info("Recovery guidance: unusual traffic patterns should be reviewed against campaign activity, server response behaviour and request type before business decisions are made.")
 
     anomaly_chart = px.scatter(
         anomaly_df,
@@ -532,6 +547,7 @@ elif page == "Predictive Analytics":
 
 elif page == "Server Response Analysis":
     st.subheader("Internet Information Server Response Analysis")
+    st.info("Use this page to analyse server response behaviour, HTTP status codes and technical performance.")
 
     perf1, perf2, perf3 = st.columns(3)
 
@@ -548,6 +564,7 @@ elif page == "Server Response Analysis":
 
 elif page == "Dataset Explorer":
     st.subheader("Dataset Explorer")
+    st.info("Use this page to inspect the filtered dataset and download the selected records.")
 
     st.dataframe(filtered_df, width="stretch")
 
@@ -559,3 +576,66 @@ elif page == "Dataset Explorer":
         file_name="filtered_web_server_logs.csv",
         mime="text/csv"
     )
+
+elif page == "Help and User Guide":
+    st.subheader("Help and User Guide")
+
+    st.info("This page explains how to use the dashboard, interpret the analytics and recover from common issues.")
+
+    st.markdown("""
+    ### Dashboard Purpose
+    This dashboard analyses simulated IIS web server logs to support software product sales analysis, marketing campaign evaluation and customer engagement monitoring.
+
+    ### How to Use the Filters
+    Use the sidebar filters to narrow the analysis by:
+    - Country
+    - Campaign Source
+    - Software Solution
+    - Request Type
+
+    Leaving a filter empty means all records in that category are included.
+
+    ### How to Read the KPI Cards
+    The KPI cards summarise:
+    - Total website requests
+    - Demo requests
+    - Promotional event requests
+    - AI virtual assistant requests
+    - Converted sales leads
+    - Sales conversion rate
+    - Estimated revenue potential
+
+    ### How to Use Chart Layouts
+    - **Grid View** shows multiple charts side by side.
+    - **List View** displays charts vertically.
+    - **Focus View** allows one chart to be selected and analysed at a time.
+
+    ### Predictive Analytics
+    The predictive analytics page uses a Random Forest machine learning model to analyse factors that influence lead conversion.
+
+    ### Anomaly Detection
+    The anomaly detection function highlights unusual patterns in session duration and response time. These patterns can indicate unusual traffic behaviour, campaign effects or technical performance issues.
+
+    ### Error Recovery
+    If no records appear after filtering:
+    - remove one or more filters,
+    - select broader categories,
+    - or refresh the dashboard.
+
+    If charts appear empty:
+    - check that the selected filters contain matching records,
+    - reset filters,
+    - or use the Dataset Explorer to inspect the filtered dataset.
+
+    ### System Limitations and Future Improvements
+    This prototype currently uses simulated IIS web server log data stored in CSV and Excel format.
+
+    Future production improvements include:
+    - Streamlit Cloud deployment
+    - PostgreSQL database integration
+    - real-time IIS log streaming
+    - role-based authentication
+    - cloud hosting using Azure or AWS
+    - multi-user access control
+    - automated reporting
+    """)

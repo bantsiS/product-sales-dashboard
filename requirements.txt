@@ -1,0 +1,10 @@
+pandas
+numpy
+streamlit
+plotly
+scikit-learn
+faker
+openpyxl
+folium
+streamlit-folium
+reportlab

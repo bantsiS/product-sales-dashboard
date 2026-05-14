@@ -1,6 +1,5 @@
 import streamlit as st
 import pandas as pd
-import numpy as np
 import plotly.express as px
 import plotly.graph_objects as go
 from sklearn.model_selection import train_test_split
@@ -11,118 +10,71 @@ import pickle
 import os
 
 st.set_page_config(
-    page_title="Product Sales Data Analysis Dashboard",
-    page_icon="📊",
+    page_title="CyberNova Analytics Command Centre",
+    page_icon="🚀",
     layout="wide"
 )
 
 # ---------------------------------------------------
-# CLEAN LIGHT BI THEME
+# SIMPLE CLEAN CYBERNOVA THEME
 # ---------------------------------------------------
 st.markdown("""
 <style>
-
-/* Main App Background */
 .stApp {
-    background: linear-gradient(180deg, #F8FAFC 0%, #EEF4FF 100%);
+    background-color: #F8FAFC;
 }
 
-/* Sidebar */
 section[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #0F172A 0%, #1E293B 100%);
+    background-color: #0F172A;
 }
 
 section[data-testid="stSidebar"] * {
-    color: #F8FAFC !important;
+    color: white !important;
 }
 
-/* Main Banner */
 .hero-banner {
-    background: linear-gradient(135deg, #0F172A 0%, #1D4ED8 55%, #2563EB 100%);
-    padding: 30px 34px;
-    border-radius: 24px;
+    background: linear-gradient(90deg, #0F172A 0%, #2563EB 100%);
+    padding: 26px;
+    border-radius: 18px;
     color: white;
-    margin-bottom: 28px;
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.24);
+    margin-bottom: 24px;
 }
 
 .hero-title {
-    font-size: 36px;
+    font-size: 34px;
     font-weight: 800;
     margin-bottom: 8px;
 }
 
 .hero-subtitle {
-    font-size: 16px;
+    font-size: 15px;
     color: #DBEAFE;
 }
 
-/* KPI Cards */
 div[data-testid="metric-container"] {
-    background-color: #FFFFFF;
-    padding: 20px;
-    border-radius: 18px;
-    border: 1px solid #DDE7F3;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    background-color: white;
+    padding: 18px;
+    border-radius: 14px;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 }
 
-/* KPI Labels */
 div[data-testid="metric-container"] label {
     font-size: 15px;
     color: #334155;
     font-weight: 700;
 }
 
-/* KPI Values */
-div[data-testid="metric-container"] div {
-    color: #0F172A;
-}
-
-/* Custom Section Cards */
-.custom-card {
-    background-color: #FFFFFF;
-    padding: 18px 22px;
-    border-radius: 18px;
-    border-left: 6px solid #2563EB;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
-    margin-bottom: 18px;
-}
-
-/* Section Labels */
-.section-label {
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: #2563EB;
-    font-weight: 800;
-}
-
-/* Section Titles */
-.section-title {
-    font-size: 24px;
-    font-weight: 800;
-    color: #0F172A;
-    margin-top: 4px;
-}
-
-/* Section Text */
-.section-text {
-    color: #475569;
-    font-size: 15px;
-}
-
-/* Headers */
 h1, h2, h3 {
     color: #0F172A;
 }
 
-/* Container spacing */
 .block-container {
     padding-top: 1.5rem;
 }
-
 </style>
 """, unsafe_allow_html=True)
+
 # ---------------------------------------------------
 # LOAD DATA
 # ---------------------------------------------------
@@ -138,7 +90,7 @@ df = load_data()
 # ---------------------------------------------------
 # SIDEBAR
 # ---------------------------------------------------
-st.sidebar.title("Sales Intelligence Control")
+st.sidebar.title("🚀 CyberNova Control Panel")
 
 page = st.sidebar.radio(
     "Navigate",
@@ -152,7 +104,7 @@ page = st.sidebar.radio(
         "Dataset Explorer",
         "Help and User Guide"
     ],
-    help="Use this menu to move between the dashboard sections."
+    help="Use this menu to move between dashboard sections."
 )
 
 layout_mode = st.sidebar.radio(
@@ -167,7 +119,7 @@ with st.sidebar.expander("🔎 Filter Analysis", expanded=True):
         options=sorted(df["Country"].unique()),
         default=[],
         placeholder="Select countries",
-        help="Select one or more countries to analyse website traffic, conversions and engagement."
+        help="Select one or more countries to analyse traffic, conversions and engagement."
     )
 
     selected_campaign = st.multiselect(
@@ -216,15 +168,13 @@ if filtered_df.empty:
 # ---------------------------------------------------
 st.markdown("""
 <div class="hero-banner">
-    <div class="hero-title">
-         Product Sales Intelligence Command Centre
-    </div>
-
+    <div class="hero-title">🚀 CyberNova Analytics Command Centre</div>
     <div class="hero-subtitle">
         IIS Web Server Analytics • Predictive Sales Intelligence • Marketing Performance • AI Virtual Assistant Engagement
     </div>
 </div>
 """, unsafe_allow_html=True)
+
 # ---------------------------------------------------
 # CURRENT ANALYSIS SCOPE
 # ---------------------------------------------------
@@ -437,15 +387,8 @@ top_campaign = filtered_df.groupby("Campaign_Source")["Lead_Converted"].sum().id
 # PAGES
 # ---------------------------------------------------
 if page == "Executive Summary":
-    st.markdown("""
-    <div class="custom-card">
-        <div class="section-label">Strategic Overview</div>
-        <div class="section-title">Executive Business Intelligence Summary</div>
-        <div class="section-text">
-            Review overall sales performance, conversion activity, business recommendations and strategic insights.
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
+    st.subheader("Executive Business Intelligence Summary")
+    st.info("Review overall sales performance, conversion activity, business recommendations and strategic insights.")
 
     insight1, insight2, insight3 = st.columns(3)
     insight1.success(f"🌍 Highest website traffic: {top_country}")
@@ -476,15 +419,8 @@ if page == "Executive Summary":
     render_charts(charts)
 
 elif page == "Web Log Traffic Analysis":
-    st.markdown("""
-    <div class="custom-card">
-        <div class="section-label">Traffic Intelligence</div>
-        <div class="section-title">IIS Web Server Traffic Analysis</div>
-        <div class="section-text">
-            Analyse website traffic behaviour, geographic engagement, request activity and traffic trends.
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
+    st.subheader("IIS Web Server Traffic Analysis")
+    st.info("Analyse website traffic behaviour, geographic engagement, request activity and traffic trends.")
 
     charts = [
         chart_country(),
@@ -497,7 +433,7 @@ elif page == "Web Log Traffic Analysis":
 
 elif page == "Software Solution Performance":
     st.subheader("Software Solution Performance Analysis")
-    st.info("Use this page to evaluate software solution interest, product performance and customer engagement.")
+    st.info("Evaluate software product interest, customer engagement and conversion performance.")
 
     product_summary = filtered_df.groupby("Product_Viewed").agg(
         Requests=("Product_Viewed", "count"),
@@ -520,17 +456,8 @@ elif page == "Software Solution Performance":
     render_charts(charts)
 
 elif page == "Marketing and Sales Analysis":
-    st.markdown("""
-    <div class="hero-banner">
-        <div class="hero-title">
-            Product Sales Intelligence Command Centre
-        </div>
-
-        <div class="hero-subtitle">
-            IIS Web Server Analytics • Predictive Sales Intelligence • Marketing Performance • AI Virtual Assistant Engagement
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
+    st.subheader("Marketing Campaign and Sales Analysis")
+    st.info("Compare campaign effectiveness, conversion activity and estimated revenue generation.")
 
     campaign_summary = filtered_df.groupby("Campaign_Source").agg(
         Requests=("Campaign_Source", "count"),
@@ -556,15 +483,8 @@ elif page == "Marketing and Sales Analysis":
     render_charts(charts)
 
 elif page == "Predictive Analytics":
-    st.markdown("""
-    <div class="custom-card">
-        <div class="section-label">Marketing Intelligence</div>
-        <div class="section-title">Marketing Campaign and Sales Analysis</div>
-        <div class="section-text">
-            Compare campaign effectiveness, conversion activity and estimated revenue generation.
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
+    st.subheader("Predictive Lead Conversion Analytics")
+    st.info("Review machine learning predictions, lead conversion behaviour and anomaly detection insights.")
 
     model_df = filtered_df.copy()
 
@@ -651,15 +571,8 @@ elif page == "Predictive Analytics":
     st.plotly_chart(anomaly_chart, width="stretch")
 
 elif page == "Server Response Analysis":
-    st.markdown("""
-    <div class="custom-card">
-        <div class="section-label">Predictive Intelligence</div>
-        <div class="section-title">Predictive Lead Conversion Analytics</div>
-        <div class="section-text">
-            Review machine learning predictions, lead conversion behaviour and anomaly detection insights.
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
+    st.subheader("Internet Information Server Response Analysis")
+    st.info("Analyse IIS server response behaviour, HTTP status codes and technical performance indicators.")
 
     perf1, perf2, perf3 = st.columns(3)
 
@@ -675,15 +588,8 @@ elif page == "Server Response Analysis":
     render_charts(charts)
 
 elif page == "Dataset Explorer":
-    st.markdown("""
-    <div class="custom-card">
-        <div class="section-label">Data Exploration</div>
-        <div class="section-title">Dataset Explorer</div>
-        <div class="section-text">
-            Inspect the filtered dataset, validate records and export analytical data.
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
+    st.subheader("Dataset Explorer")
+    st.info("Inspect the filtered dataset, validate records and export analytical data.")
 
     st.dataframe(filtered_df, width="stretch")
 
@@ -697,17 +603,8 @@ elif page == "Dataset Explorer":
     )
 
 elif page == "Help and User Guide":
-    st.markdown("""
-    <div class="custom-card">
-        <div class="section-label">Support Centre</div>
-        <div class="section-title">Help and User Guide</div>
-        <div class="section-text">
-            Learn how to navigate the dashboard, interpret analytics and recover from common issues.
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
-
-    st.info("This page explains how to use the dashboard, interpret the analytics and recover from common issues.")
+    st.subheader("Help and User Guide")
+    st.info("This page explains how to use the dashboard, interpret analytics and recover from common issues.")
 
     st.markdown("""
     ### Dashboard Purpose
